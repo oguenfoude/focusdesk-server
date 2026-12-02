@@ -1,0 +1,26 @@
+# Docker Desktop for Windows (Linux containers). Host networking is not available
+# on Docker Desktop, so the five ports are mapped explicitly.
+# Set FOCUSDESK_HOST to the LAN IP of the Windows host, e.g. 192.168.1.31.
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: focusdesk-hbbs
+    command: hbbs -r ${FOCUSDESK_HOST:-127.0.0.1}:21117 -R ${FOCUSDESK_HOST:-127.0.0.1}:21116 -k _
+    restart: unless-stopped
+    ports:
+      - "21115:21115"
+      - "21116:21116"
+      - "21116:21116/udp"
+      - "21118:21118"
+    volumes:
+      - ./data:/root
+  hbbr:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: focusdesk-hbbr
+    command: hbbr -k _
+    restart: unless-stopped
+    ports:
+      - "21117:21117"
+      - "21119:21119"
+    volumes:
+      - ./data:/root

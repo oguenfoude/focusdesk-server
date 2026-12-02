@@ -53,3 +53,22 @@ journalctl -u focusdesk-server -f
 ## License
 
 Upstream server code is AGPL-3.0; the unmodified license text is in `LICENSE`.
+
+## Windows with Docker Desktop
+
+Docker Desktop for Windows runs Linux containers, so the same image works. Use the
+Windows compose file (host networking is unavailable on Docker Desktop):
+
+```powershell
+$env:FOCUSDESK_HOST = "192.168.1.31"   # LAN IP of the Windows PC
+docker compose -f docker-compose.windows.yml up -d
+docker compose -f docker-compose.windows.yml logs hbbs
+```
+
+Open TCP 21115, 21116, 21117, 21118, 21119 and UDP 21116 in Windows Defender.
+The public key is printed by `hbbs` on first start and stored in `data/id_ed25519.pub`.
+Set ID server `<FOCUSDESK_HOST>:21116`, relay `<FOCUSDESK_HOST>:21117` and that key
+in every FocusDesk client.
+
+Alternative: upstream also publishes `rustdesk-server-windows-x86_64-unsigned.zip`
+with native `hbbs.exe`/`hbbr.exe` if you do not want Docker.
