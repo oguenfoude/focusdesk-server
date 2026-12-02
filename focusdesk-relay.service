@@ -1,0 +1,14 @@
+[Unit]
+Description=FocusDesk relay server (hbbr)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/etc/focusdesk-server
+ExecStart=/opt/focusdesk-server/hbbr
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

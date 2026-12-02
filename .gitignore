@@ -1,0 +1,7 @@
+amd64/
+logs/
+data/
+keys.txt
+id_ed25519
+id_ed25519.pub
+*.log

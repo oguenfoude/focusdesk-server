@@ -1,0 +1,17 @@
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: focusdesk-hbbs
+    command: hbbs -r ${FOCUSDESK_HOST:-127.0.0.1}:21117 -k _ -R ${FOCUSDESK_HOST:-127.0.0.1}:21116
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./data:/root
+  hbbr:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: focusdesk-hbbr
+    command: hbbr -k _
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./data:/root
